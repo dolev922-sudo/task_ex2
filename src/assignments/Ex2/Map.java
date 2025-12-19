@@ -8,6 +8,7 @@ import java.io.Serializable;
  *
  */
 public class Map implements Map2D, Serializable{
+    private int[][] _map;
 
     // edit this class below
 	/**
@@ -16,12 +17,15 @@ public class Map implements Map2D, Serializable{
 	 * @param h
 	 * @param v
 	 */
+    //--- constructors ---
 	public Map(int w, int h, int v) {init(w, h, v);}
+
 	/**
 	 * Constructs a square map (size*size).
 	 * @param size
 	 */
-	public Map(int size) {this(size,size, 0);}
+
+    public Map(int size) {this(size,size, 0);}
 	
 	/**
 	 * Constructs a map from a given 2D array.
@@ -30,13 +34,23 @@ public class Map implements Map2D, Serializable{
 	public Map(int[][] data) {
 		init(data);
 	}
+    // --- Initializations ---
 	@Override
 	public void init(int w, int h, int v) {
-
+    _map = new int[w][h];
+        for (int i = 0; i < w; i++) {
+            for (int j = 0; j < h; j++) {
+                _map[i][j] = v;
+            }
+        }
 	}
 	@Override
 	public void init(int[][] arr) {
-
+        if(arr==null || arr.length==0)
+            return;
+        int w = arr.length;
+        int h = arr[0].length;
+        _map = new int[w][h];
 	}
 	@Override
 	public int[][] getMap() {
@@ -46,15 +60,12 @@ public class Map implements Map2D, Serializable{
 	}
 	@Override
 	public int getWidth() {
-        int ans = -1;
-
-        return ans;
+    return _map.length;
     }
 	@Override
 	public int getHeight() {
-        int ans = -1;
-
-        return ans;
+        if(_map.length==0) return 0;
+        return _map[0].length;
     }
 	@Override
 	public int getPixel(int x, int y) {
@@ -155,5 +166,4 @@ public class Map implements Map2D, Serializable{
         return ans;
     }
 	////////////////////// Private Methods ///////////////////////
-
 }
