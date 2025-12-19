@@ -69,47 +69,67 @@ public class Map implements Map2D, Serializable{
     }
 	@Override
 	public int getPixel(int x, int y) {
-        int ans = -1;
-
-        return ans;
+        return _map[x][y];
     }
 	@Override
 	public int getPixel(Pixel2D p) {
-        int ans = -1;
-
-        return ans;
+        return getPixel(p.getX(), p.getY());
 	}
 	@Override
 	public void setPixel(int x, int y, int v) {
-
+        _map[x][y] = v;
     }
 	@Override
 	public void setPixel(Pixel2D p, int v) {
+        setPixel(p.getX(), p.getY(), v);
 
 	}
 
     @Override
     public boolean isInside(Pixel2D p) {
         boolean ans = true;
-
+        int x = p.getX();
+        int y = p.getY();
+        if(x<0 || y<0 || x>=getWidth() || y>=getHeight()){
+            ans = false;
+        }
         return ans;
     }
 
     @Override
     public boolean sameDimensions(Map2D p) {
-        boolean ans = false;
-
+        boolean ans = true;
+        if (getWidth() != p.getWidth() || getHeight() != p.getHeight()) {
+            ans = false;
+        }
         return ans;
     }
 
     @Override
     public void addMap2D(Map2D p) {
-
+    int [][] new_map = new int[getWidth()][getHeight()];
+    if (p.sameDimensions(this)) {
+        for (int i = 0; i < p.getWidth(); i++) {
+            for (int j = 0; j < p.getHeight(); j++) {
+                int combinedValue = this.getPixel(i, j)+ p.getPixel(i, j);
+                this.setPixel(i, j, combinedValue);
+            }
+        }
+    }
     }
 
     @Override
     public void mul(double scalar) {
+    double newWidth = getWidth() * scalar;
+    double newHeight = getHeight() * scalar;
+    int roundedWidth = (int) Math.round(newWidth);
+    int roundedHeight = (int) Math.round(newHeight);
+    int [][] newMap = new int[roundedWidth][roundedHeight];
+    for (int i = 0; i < roundedWidth; i++) {
+        for (int j = 0; j < roundedHeight; j++) {
 
+        }
+    }
     }
 
     @Override
