@@ -120,21 +120,30 @@ public class Map implements Map2D, Serializable{
 
     @Override
     public void mul(double scalar) {
-    double newWidth = getWidth() * scalar;
-    double newHeight = getHeight() * scalar;
-    int roundedWidth = (int) Math.round(newWidth);
-    int roundedHeight = (int) Math.round(newHeight);
-    int [][] newMap = new int[roundedWidth][roundedHeight];
-    for (int i = 0; i < roundedWidth; i++) {
-        for (int j = 0; j < roundedHeight; j++) {
-
+        for (int i = 0; i < _map.length; i++) {
+            for (int j = 0; j < _map[i].length; j++) {
+                _map[i][j] *= scalar;
+            }
         }
-    }
     }
 
     @Override
     public void rescale(double sx, double sy) {
-
+        double newWidth = getWidth() * sx;
+        double newHeight = getHeight() * sy;
+        int roundedWidth = (int) Math.round(newWidth);
+        int roundedHeight = (int) Math.round(newHeight);
+        int [][] newMap = new int[roundedWidth][roundedHeight];
+        for (int i = 0; i < roundedWidth; i++) {
+            for (int j = 0; j < roundedHeight; j++) {
+                int oldX = (int) (i / sx);
+                int oldY = (int) (j / sy);
+                if (oldX >= getWidth()) oldX = getWidth() - 1;
+                if (oldY >= getHeight()) oldY = getHeight() - 1;
+                newMap[i][j]=_map[oldX][oldY];
+            }
+        }
+    _map = newMap;
     }
 
     @Override
