@@ -148,11 +148,27 @@ public class Map implements Map2D, Serializable{
 
     @Override
     public void drawCircle(Pixel2D center, double rad, int color) {
+        if (color == 0) return;
+        if (rad < 0) return;
+        if (!isInside(center)) return;
+        for (int i = 0; i < _map.length; i++) {
+            for (int j = 0; j < _map[i].length; j++) {
+                int dx2 = i.
+                int dx = i - center.getX();
+                int dy = j - center.getY();
+                double r = Math.round(Math.sqrt(dx * dx + dy * dy));
+                if (Math.abs(r-rad)<0.5)
+                    _map[i][j] = color;
+            }
+        }
 
     }
 
     @Override
     public void drawLine(Pixel2D p1, Pixel2D p2, int color) {
+        if (p1.getX() == p2.getX() && p1.getY() == p2.getY()) {
+        setPixel(p1.getX(), p1.getY(),color );
+        }
 
     }
 

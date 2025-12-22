@@ -29,7 +29,8 @@ public class Index2D implements Pixel2D {
     public double distance2D(Pixel2D p2) {
      double dx = this.getX() - p2.getX();
      double dy = this.getY() - p2.getY();
-        return 0;
+     double d = Math.sqrt(dx * dx + dy * dy);
+        return d;
     }
 
     @Override
