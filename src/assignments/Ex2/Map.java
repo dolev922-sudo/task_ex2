@@ -1,5 +1,7 @@
 package assignments.Ex2;
+
 import java.io.Serializable;
+
 /**
  * This class represents a 2D map (int[w][h]) as a "screen" or a raster matrix or maze over integers.
  * This is the main class needed to be implemented.
@@ -7,90 +9,107 @@ import java.io.Serializable;
  * @author boaz.benmoshe
  *
  */
-public class Map implements Map2D, Serializable{
+public class Map implements Map2D, Serializable {
     private int[][] _map;
 
     // edit this class below
-	/**
-	 * Constructs a w*h 2D raster map with an init value v.
-	 * @param w
-	 * @param h
-	 * @param v
-	 */
+
+    /**
+     * Constructs a w*h 2D raster map with an init value v.
+     *
+     * @param w
+     * @param h
+     * @param v
+     */
     //--- constructors ---
-	public Map(int w, int h, int v) {init(w, h, v);}
+    public Map(int w, int h, int v) {
+        init(w, h, v);
+    }
 
-	/**
-	 * Constructs a square map (size*size).
-	 * @param size
-	 */
+    /**
+     * Constructs a square map (size*size).
+     *
+     * @param size
+     */
 
-    public Map(int size) {this(size,size, 0);}
-	
-	/**
-	 * Constructs a map from a given 2D array.
-	 * @param data
-	 */
-	public Map(int[][] data) {
-		init(data);
-	}
+    public Map(int size) {
+        this(size, size, 0);
+    }
+
+    /**
+     * Constructs a map from a given 2D array.
+     *
+     * @param data
+     */
+    public Map(int[][] data) {
+        init(data);
+    }
+
     // --- Initializations ---
-	@Override
-	public void init(int w, int h, int v) {
-    _map = new int[w][h];
+    @Override
+    public void init(int w, int h, int v) {
+        _map = new int[w][h];
         for (int i = 0; i < w; i++) {
             for (int j = 0; j < h; j++) {
                 _map[i][j] = v;
             }
         }
-	}
-	@Override
-	public void init(int[][] arr) {
-        if(arr==null || arr.length==0)
+    }
+
+    @Override
+    public void init(int[][] arr) {
+        if (arr == null || arr.length == 0)
             return;
         int w = arr.length;
         int h = arr[0].length;
         _map = new int[w][h];
-	}
-	@Override
-	public int[][] getMap() {
-		int[][] ans = null;
-
-		return ans;
-	}
-	@Override
-	public int getWidth() {
-    return _map.length;
     }
-	@Override
-	public int getHeight() {
-        if(_map.length==0) return 0;
+
+    @Override
+    public int[][] getMap() {
+        int[][] ans = null;
+
+        return ans;
+    }
+
+    @Override
+    public int getWidth() {
+        return _map.length;
+    }
+
+    @Override
+    public int getHeight() {
+        if (_map.length == 0) return 0;
         return _map[0].length;
     }
-	@Override
-	public int getPixel(int x, int y) {
+
+    @Override
+    public int getPixel(int x, int y) {
         return _map[x][y];
     }
-	@Override
-	public int getPixel(Pixel2D p) {
+
+    @Override
+    public int getPixel(Pixel2D p) {
         return getPixel(p.getX(), p.getY());
-	}
-	@Override
-	public void setPixel(int x, int y, int v) {
+    }
+
+    @Override
+    public void setPixel(int x, int y, int v) {
         _map[x][y] = v;
     }
-	@Override
-	public void setPixel(Pixel2D p, int v) {
+
+    @Override
+    public void setPixel(Pixel2D p, int v) {
         setPixel(p.getX(), p.getY(), v);
 
-	}
+    }
 
     @Override
     public boolean isInside(Pixel2D p) {
         boolean ans = true;
         int x = p.getX();
         int y = p.getY();
-        if(x<0 || y<0 || x>=getWidth() || y>=getHeight()){
+        if (x < 0 || y < 0 || x >= getWidth() || y >= getHeight()) {
             ans = false;
         }
         return ans;
@@ -107,15 +126,15 @@ public class Map implements Map2D, Serializable{
 
     @Override
     public void addMap2D(Map2D p) {
-    int [][] new_map = new int[getWidth()][getHeight()];
-    if (p.sameDimensions(this)) {
-        for (int i = 0; i < p.getWidth(); i++) {
-            for (int j = 0; j < p.getHeight(); j++) {
-                int combinedValue = this.getPixel(i, j)+ p.getPixel(i, j);
-                this.setPixel(i, j, combinedValue);
+        int[][] new_map = new int[getWidth()][getHeight()];
+        if (p.sameDimensions(this)) {
+            for (int i = 0; i < p.getWidth(); i++) {
+                for (int j = 0; j < p.getHeight(); j++) {
+                    int combinedValue = this.getPixel(i, j) + p.getPixel(i, j);
+                    this.setPixel(i, j, combinedValue);
+                }
             }
         }
-    }
     }
 
     @Override
@@ -133,17 +152,17 @@ public class Map implements Map2D, Serializable{
         double newHeight = getHeight() * sy;
         int roundedWidth = (int) Math.round(newWidth);
         int roundedHeight = (int) Math.round(newHeight);
-        int [][] newMap = new int[roundedWidth][roundedHeight];
+        int[][] newMap = new int[roundedWidth][roundedHeight];
         for (int i = 0; i < roundedWidth; i++) {
             for (int j = 0; j < roundedHeight; j++) {
                 int oldX = (int) (i / sx);
                 int oldY = (int) (j / sy);
                 if (oldX >= getWidth()) oldX = getWidth() - 1;
                 if (oldY >= getHeight()) oldY = getHeight() - 1;
-                newMap[i][j]=_map[oldX][oldY];
+                newMap[i][j] = _map[oldX][oldY];
             }
         }
-    _map = newMap;
+        _map = newMap;
     }
 
     @Override
@@ -153,11 +172,10 @@ public class Map implements Map2D, Serializable{
         if (!isInside(center)) return;
         for (int i = 0; i < _map.length; i++) {
             for (int j = 0; j < _map[i].length; j++) {
-                int dx2 = i.
                 int dx = i - center.getX();
                 int dy = j - center.getY();
                 double r = Math.round(Math.sqrt(dx * dx + dy * dy));
-                if (Math.abs(r-rad)<0.5)
+                if (Math.abs(r - rad) < 0.5)
                     _map[i][j] = color;
             }
         }
@@ -166,10 +184,38 @@ public class Map implements Map2D, Serializable{
 
     @Override
     public void drawLine(Pixel2D p1, Pixel2D p2, int color) {
-        if (p1.getX() == p2.getX() && p1.getY() == p2.getY()) {
-        setPixel(p1.getX(), p1.getY(),color );
-        }
+        int x1 = p1.getX(), y1 = p1.getY();
+        int x2 = p2.getX(), y2 = p2.getY();
 
+        if (x1 == x2 && y1 == y2) {
+            if (isInside(p1)) setPixel(x1, y1, color);
+            return;
+        }
+        int dx = x2 - x1;
+        int dy = y2 - y1;
+        if (Math.abs(dx) >= Math.abs(dy)) {
+            int startX = Math.min(x1, x2);
+            int endX = Math.max(x1, x2);
+            double m = (double) dy / dx;
+
+            for (int x = startX; x <= endX; x++) {
+                int y = (int) Math.round(y1 + m * (x - x1));
+                if (x >= 0 && x < getWidth() && y >= 0 && y < getHeight()) {
+                    _map[x][y] = color;
+                }
+            }
+        } else {
+            int startY = Math.min(y1, y2);
+            int endY = Math.max(y1, y2);
+            double m_inv = (double) dx / dy;
+
+            for (int y = startY; y <= endY; y++) {
+                int x = (int) Math.round(x1 + m_inv * (y - y1));
+                if (x >= 0 && x < getWidth() && y >= 0 && y < getHeight()) {
+                    _map[x][y] = color;
+                }
+            }
+        }
     }
 
     @Override
@@ -183,32 +229,34 @@ public class Map implements Map2D, Serializable{
 
         return ans;
     }
-	@Override
-	/** 
-	 * Fills this map with the new color (new_v) starting from p.
-	 * https://en.wikipedia.org/wiki/Flood_fill
-	 */
-	public int fill(Pixel2D xy, int new_v,  boolean cyclic) {
-		int ans = -1;
 
-		return ans;
-	}
+    @Override
+    /**
+     * Fills this map with the new color (new_v) starting from p.
+     * https://en.wikipedia.org/wiki/Flood_fill
+     */
+    public int fill(Pixel2D xy, int new_v, boolean cyclic) {
+        int ans = -1;
 
-	@Override
-	/**
-	 * BFS like shortest the computation based on iterative raster implementation of BFS, see:
-	 * https://en.wikipedia.org/wiki/Breadth-first_search
-	 */
-	public Pixel2D[] shortestPath(Pixel2D p1, Pixel2D p2, int obsColor, boolean cyclic) {
-		Pixel2D[] ans = null;  // the result.
+        return ans;
+    }
 
-		return ans;
-	}
+    @Override
+    /**
+     * BFS like shortest the computation based on iterative raster implementation of BFS, see:
+     * https://en.wikipedia.org/wiki/Breadth-first_search
+     */
+    public Pixel2D[] shortestPath(Pixel2D p1, Pixel2D p2, int obsColor, boolean cyclic) {
+        Pixel2D[] ans = null;  // the result.
+
+        return ans;
+    }
+
     @Override
     public Map2D allDistance(Pixel2D start, int obsColor, boolean cyclic) {
         Map2D ans = null;  // the result.
 
         return ans;
     }
-	////////////////////// Private Methods ///////////////////////
+    ////////////////////// Private Methods ///////////////////////
 }
