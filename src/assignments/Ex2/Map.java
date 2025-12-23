@@ -167,16 +167,19 @@ public class Map implements Map2D, Serializable {
 
     @Override
     public void drawCircle(Pixel2D center, double rad, int color) {
-        if (color == 0) return;
         if (rad < 0) return;
-        if (!isInside(center)) return;
-        for (int i = 0; i < _map.length; i++) {
-            for (int j = 0; j < _map[i].length; j++) {
+        int minX = (int) Math.max(0, center.getX() - rad);
+        int maxX = (int) Math.min(getWidth() - 1, center.getX() + rad);
+        int minY = (int) Math.max(0, center.getY() - rad);
+        int maxY = (int) Math.min(getHeight() - 1, center.getY() + rad);
+        for (int i = minX; i <= maxX; i++) {
+            for (int j = minY; j <= maxY; j++) {
                 int dx = i - center.getX();
                 int dy = j - center.getY();
-                double r = Math.round(Math.sqrt(dx * dx + dy * dy));
-                if (Math.abs(r - rad) < 0.5)
-                    _map[i][j] = color;
+                double distSq = dx * dx + dy * dy;
+                if (distSq <= rad * rad) {
+                    setPixel(i, j, color);
+                }
             }
         }
 
@@ -220,14 +223,42 @@ public class Map implements Map2D, Serializable {
 
     @Override
     public void drawRect(Pixel2D p1, Pixel2D p2, int color) {
+        int x1 = p1.getX(), y1 = p1.getY();
+        int x2 = p2.getX(), y2 = p2.getY();
+        if (x1 == x2 && y1 == y2) {
+            if (isInside(p1))
+                setPixel(x1, y1, color);
+        }
+        int startX = Math.min(x1, x2);
+        int endX = Math.max(x1, x2);
+        int startY = Math.min(y1, y2);
+        int endY = Math.max(y1, y2);
+        for (int x = startX; x <= endX; x++) {
+            for (int y = startY; y <= endY; y++) {
+                setPixel(x,y,color);
+            }
+        }
 
     }
 
     @Override
     public boolean equals(Object ob) {
-        boolean ans = false;
 
-        return ans;
+        if( this == ob)
+            return true;
+        if(!(ob instanceof Map2D))
+            return false;
+        Map2D other = (Map2D)ob;
+        if(this.getWidth() != other.getWidth() || this.getHeight() != other.getHeight())
+            return false;
+        for (int x = 0; x < getWidth(); x++) {
+            for (int y = 0; y < getHeight(); y++) {
+                if (this.getPixel(x, y) != other.getPixel(x, y)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     @Override
