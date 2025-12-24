@@ -1,6 +1,8 @@
 package assignments.Ex2;
 
 import java.io.Serializable;
+import java.util.LinkedList;
+import java.util.Queue;
 
 /**
  * This class represents a 2D map (int[w][h]) as a "screen" or a raster matrix or maze over integers.
@@ -267,9 +269,37 @@ public class Map implements Map2D, Serializable {
      * https://en.wikipedia.org/wiki/Flood_fill
      */
     public int fill(Pixel2D xy, int new_v, boolean cyclic) {
-        int ans = -1;
-
-        return ans;
+       int old_color = getPixel(xy);
+       if (old_color ==  new_v)
+           return 0;
+       int count = 0 ;
+       if (!isInside(xy)){
+           return 0;
+       }
+       Queue<Pixel2D> queue = new LinkedList<>();
+       queue.add(xy);
+       setPixel(xy.getX(), xy.getY(), new_v);
+       count++;
+       int [] dx ={1,-1,0,0};
+       int [] dy ={0,0,1,-1};
+       while (!queue.isEmpty()) {
+           Pixel2D curr_xy = queue.poll();
+           for (int x = 0; x < dx.length; x++) {
+               int next_x = curr_xy.getX() + dx[x];
+               int next_y = curr_xy.getY() + dy[x];
+               if (cyclic) {
+                   next_x = (curr_xy.getX() + dx[x])%_map.length;
+                   next_y = (curr_xy.getY() + dy[x])%_map[0].length;
+               }
+               Pixel2D next_xy = new Index2D(next_x, next_y);
+               if (isInside(next_xy) && getPixel(next_xy) == old_color) {
+                   setPixel(next_xy.getX(), next_xy.getY(), new_v);
+                   queue.add(next_xy);
+                   count++;
+               }
+           }
+       }
+        return count;
     }
 
     @Override
