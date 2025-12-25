@@ -308,7 +308,34 @@ public class Map implements Map2D, Serializable {
      * https://en.wikipedia.org/wiki/Breadth-first_search
      */
     public Pixel2D[] shortestPath(Pixel2D p1, Pixel2D p2, int obsColor, boolean cyclic) {
-       Pixel2D[] ans = null;
+        Map2D dist_map = allDistance(p1,obsColor,cyclic);
+        int distance = dist_map.getPixel(p2);
+        Pixel2D[] ans =  new Pixel2D[distance + 1];
+        if (distance == -1)
+            return ans = null;
+        Pixel2D curr = p2;
+        int [] dx ={1,-1,0,0};
+        int [] dy ={0,0,1,-1};
+        for (int d = distance; d >=0 ; d--) {
+            ans [d] =curr;
+            if (d == 0){
+                break;
+            }
+            boolean found_next = false;
+            for (int x = 0; x < dx.length && !found_next; x++) {
+                int next_x = curr.getX() + dx[x];
+                int next_y = curr.getY() + dy[x];
+                if (cyclic){
+                    next_x = (curr.getX() + dx[x])%getWidth();
+                    next_y = (curr.getY() + dy[x])%getHeight();
+                }
+                Pixel2D next_p = new Index2D(next_x, next_y);
+                if(isInside(next_p)|| dist_map.getPixel(next_p) ==distance +1){
+                    curr = next_p;
+                    found_next = true;
+                }
+            }
+        }
         return ans;
     }
 
