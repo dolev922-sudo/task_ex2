@@ -308,15 +308,39 @@ public class Map implements Map2D, Serializable {
      * https://en.wikipedia.org/wiki/Breadth-first_search
      */
     public Pixel2D[] shortestPath(Pixel2D p1, Pixel2D p2, int obsColor, boolean cyclic) {
-        Pixel2D[] ans = null;  // the result.
-
+       Pixel2D[] ans = null;
         return ans;
     }
 
     @Override
     public Map2D allDistance(Pixel2D start, int obsColor, boolean cyclic) {
-        Map2D ans = null;  // the result.
+        Map2D ans = new Map(getWidth(), getHeight(),-1);
+        if(start == null || !isInside(start) || obsColor == getPixel(start)){
+            return ans;
+        }
+        setPixel(start,0);
+        Queue<Pixel2D> queue = new LinkedList<>();
+        queue.add(start);
+        int [] dx ={1,-1,0,0};
+        int [] dy ={0,0,1,-1};
+        while (!queue.isEmpty()) {
+            Pixel2D curr_p = queue.poll();
+            int diss = ans.getPixel(curr_p);
+            for (int x = 0; x < dx.length; x++) {
+                int next_x = curr_p.getX() + dx[x];
+                int next_y = curr_p.getY() + dy[x];
+                if (cyclic) {
+                    next_x = (curr_p.getX() + dx[x])%getWidth();
+                    next_y = (curr_p.getY() + dy[x])%getHeight();
+                }
+                Pixel2D next_dis = new Index2D(next_x, next_y);
+                if(isInside(next_dis) && getPixel(next_dis) != obsColor && ans.getPixel(next_dis) == obsColor){
+                    ans.setPixel(next_dis,diss + 1);
+                    queue.add(next_dis);
+                }
+            }
 
+        }
         return ans;
     }
     ////////////////////// Private Methods ///////////////////////
