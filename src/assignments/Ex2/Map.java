@@ -135,7 +135,7 @@ public class Map implements Map2D, Serializable {
         if (x < 0 || x >= getWidth() || y < 0 || y >= getHeight()) {
             return -1;
         }
-        return _map[y][x];
+        return _map[x][y];
     }
 
     /**
@@ -437,8 +437,8 @@ public class Map implements Map2D, Serializable {
                 int next_x = curr_xy.getX() + dx[x];
                 int next_y = curr_xy.getY() + dy[x];
                 if (cyclic) {
-                    next_x = (curr_xy.getX() + dx[x]) % _map.length;
-                    next_y = (curr_xy.getY() + dy[x]) % _map[0].length;
+                    next_x = (next_x + getWidth()) % getWidth();
+                    next_y = (next_y + getHeight()) % getHeight();
                 }
                 Pixel2D next_xy = new Index2D(next_x, next_y);
                 if (isInside(next_xy) && getPixel(next_xy) == old_color) {
