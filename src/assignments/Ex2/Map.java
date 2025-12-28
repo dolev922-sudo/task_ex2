@@ -135,7 +135,7 @@ public class Map implements Map2D, Serializable {
         if (x < 0 || x >= getWidth() || y < 0 || y >= getHeight()) {
             return -1;
         }
-        return _map[x][y];
+        return _map[y][x];
     }
 
     /**

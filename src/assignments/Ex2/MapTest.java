@@ -95,6 +95,7 @@ class MapTest {
             }
         }
     }
+
     /**
      * Tests the init(int[][] arr) method.
      * Verifies that the map is re-initialized with the dimensions of the given array.
@@ -109,43 +110,72 @@ class MapTest {
         assertEquals(data[0].length, m.getHeight());
         assertEquals(0, m.getPixel(0, 0));
     }
+
     @Test
-    void testGetMap(){
+    void testGetMap() {
         int w = 4;
         int h = 3;
         int v = 2;
         Map m = new Map(w, h, v);
-        int[][] map =m.getMap() ;
+        int[][] map = m.getMap();
         assertEquals(w, map.length);
         assertEquals(h, map[0].length);
         assertEquals(v, map[0][0]);
     }
+
     /**
      * Test the getWidth() method.
      * This test verifies that the method correctly returns the number of columns
      * (width) of the map, distinct from the number of rows (height).
      */
     @Test
-    void testGetWidth(){
+    void testGetWidth() {
         int w = 4;
         int h = 3;
         Map m = new Map(w, h, 3);
         int length = 4;
         assertEquals(length, m.getWidth());
     }
+
     /**
      * Tests the getHeight() method.
      * This test verifies that the method returns the correct number of rows (height)
      * in the map, distinct from the number of columns (width).
      */
     @Test
-    void testGetHight(){
+    void testGetHight() {
         int w = 4;
         int h = 3;
         Map m = new Map(w, h, 3);
         assertEquals(h, m.getHeight());
     }
 
-
-
+    /**
+     * Tests the GetPixel() method.
+     * this test verifies the Pixel(value) in a specific case.
+     * Ensure that there was no swaping between x and y indicates.
+     */
+    @Test
+    void testGetPixel() {
+        int w = 7;
+        int h = 8;
+        Map m = new Map(w, h, 1);
+        try {
+            int p_valeu = m.getPixel(8, 7);
+            assertEquals(-1, p_valeu);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            fail("getPixel crashed! You are likely using _map[x][y] instead of _map[y][x].");
+        }
+        assertEquals(1, m.getPixel(5, 6));
+    }
+    @Test
+    void testGetPixel2() {
+        int w = 10;
+        int h = 11;
+        Map m = new Map(w, h, 3);
+        Pixel2D p = new Index2D (2,3);
+        assertEquals(3, m.getPixel(2, 3));
+        Pixel2D outOfBounds = new Index2D(12, 10);
+        assertEquals(-1, m.getPixel(outOfBounds));
+    }
 }
