@@ -25,6 +25,9 @@ public class Map implements Map2D, Serializable {
      */
     //--- constructors ---
     public Map(int w, int h, int v) {
+        if (w <= 0 || h <= 0) {
+            throw new RuntimeException("Invalid width or height parameter");
+        }
         init(w, h, v);
     }
 
@@ -91,9 +94,7 @@ public class Map implements Map2D, Serializable {
      */
     @Override
     public int[][] getMap() {
-        int[][] ans = null;
-
-        return ans;
+        return _map;
     }
 
     /**
@@ -104,6 +105,7 @@ public class Map implements Map2D, Serializable {
      */
     @Override
     public int getWidth() {
+        if (_map == null || _map.length == 0) return 0;
         return _map.length;
     }
 
@@ -116,7 +118,7 @@ public class Map implements Map2D, Serializable {
      */
     @Override
     public int getHeight() {
-        if (_map.length == 0) return 0;
+        if (_map == null || _map.length == 0) return 0;
         return _map[0].length;
     }
 
