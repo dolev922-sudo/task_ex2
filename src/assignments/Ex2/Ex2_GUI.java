@@ -1,4 +1,9 @@
-package assignments.Ex2;//package assignments.Ex2;
+package assignments.Ex2;
+
+import java.awt.*;
+
+;import static javax.swing.UIManager.getColor;
+
 /**
  *
  * Intro2CS_2026A
@@ -11,6 +16,9 @@ package assignments.Ex2;//package assignments.Ex2;
  */
 public class Ex2_GUI {
     public static void drawMap(Map2D map) {
+
+            StdDraw.show();
+        }
 
     }
 
