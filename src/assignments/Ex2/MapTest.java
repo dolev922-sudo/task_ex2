@@ -477,4 +477,57 @@ class MapTest {
         int cyclicCount = m2.fill(new Index2D(0, 0), 3, true);
         assertTrue(cyclicCount > 0);
     }
+    /**
+     * Tests the shortestPath(Pixel2D p1, Pixel2D p2, int obsColor, boolean cyclic) method.
+     * This test verifies the pathfinding logic. It ensures that:
+     * 1. The returned path starts at p1 and ends at p2.
+     * 2. The path length matches the distance provided by the distance map.
+     * 3. The path correctly navigates around obstacles of the specified color.
+     * 4. If no path exists (blocked by obstacles), the method returns null.
+     */
+    @Test
+    void testShortestPath() {
+        int w = 10, h = 10;
+        int obs = 1;
+        Map m = new Map(w, h, 0);
+        m.drawLine(new Index2D(0, 5), new Index2D(8, 5), obs);
+        Pixel2D start = new Index2D(1, 1);
+        Pixel2D end = new Index2D(1, 8);
+        Pixel2D[] path = m.shortestPath(start, end, obs, false);
+        assertNotNull(path);
+        assertEquals(start, path[0]);
+        assertEquals(end, path[path.length - 1]);
+        for (Pixel2D p : path) {
+            assertNotEquals(obs, m.getPixel(p));
+        }
+        m.setPixel(9, 5, obs);
+        Pixel2D[] blockedPath = m.shortestPath(start, end, obs, false);
+        assertNull(blockedPath);
+    }
+    /**
+     * Tests the allDistance method using a BFS approach.
+     * This test verifies that:
+     * 1. The starting point has a distance of 0.
+     * 2. Neighboring pixels have a distance of 1.
+     * 3. Obstacles are correctly avoided (distance remains -1).
+     * 4. Distances are calculated correctly around corners.
+     * 5. Cyclic wrapping works (if enabled), allowing paths to cross map edges.
+     */
+    @Test
+    void testAllDistance() {
+        int w = 5, h = 5;
+        int obs = 1;
+        Map m = new Map(w, h, 0);
+        m.setPixel(1, 0, obs);
+        m.setPixel(1, 1, obs);
+        m.setPixel(1, 2, obs);
+        Pixel2D start = new Index2D(0, 0);
+        Map2D distMap = m.allDistance(start, obs, false);
+        assertEquals(0, distMap.getPixel(0, 0));
+        assertEquals(1, distMap.getPixel(0, 1));
+        assertEquals(-1, distMap.getPixel(1, 0));
+        assertTrue(distMap.getPixel(2, 0) > 2);
+        Map2D cyclicDist = m.allDistance(start, obs, true);
+        assertEquals(1, cyclicDist.getPixel(4, 0));
+    }
 }

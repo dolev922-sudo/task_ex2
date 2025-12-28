@@ -475,26 +475,24 @@ public class Map implements Map2D, Serializable {
         Pixel2D curr = p2;
         int[] dx = {1, -1, 0, 0};
         int[] dy = {0, 0, 1, -1};
-        for (int d = distance; d >= 0; d--) {
+        for (int d = distance; d >= 1; d--) {
             ans[d] = curr;
-            if (d == 0) {
-                break;
-            }
             boolean found_next = false;
-            for (int x = 0; x < dx.length && !found_next; x++) {
-                int next_x = curr.getX() + dx[x];
-                int next_y = curr.getY() + dy[x];
+            for (int i = 0; i < 4 && !found_next; i++) {
+                int next_x = curr.getX() + dx[i];
+                int next_y = curr.getY() + dy[i];
                 if (cyclic) {
-                    next_x = (curr.getX() + dx[x]) % getWidth();
-                    next_y = (curr.getY() + dy[x]) % getHeight();
+                    next_x = (next_x + getWidth()) % getWidth();
+                    next_y = (next_y + getHeight()) % getHeight();
                 }
                 Pixel2D next_p = new Index2D(next_x, next_y);
-                if (isInside(next_p) || dist_map.getPixel(next_p) == distance + 1) {
+                if (isInside(next_p) && dist_map.getPixel(next_p) == d - 1) {
                     curr = next_p;
                     found_next = true;
                 }
             }
         }
+        ans[0] = p1;
         return ans;
     }
     /**
@@ -512,20 +510,20 @@ public class Map implements Map2D, Serializable {
         if (start == null || !isInside(start) || obsColor == getPixel(start)) {
             return ans;
         }
-        setPixel(start, 0);
         Queue<Pixel2D> queue = new LinkedList<>();
         queue.add(start);
+        ans.setPixel(start.getX(), start.getY(), 0);
         int[] dx = {1, -1, 0, 0};
         int[] dy = {0, 0, 1, -1};
         while (!queue.isEmpty()) {
             Pixel2D curr_p = queue.poll();
             int diss = ans.getPixel(curr_p);
-            for (int x = 0; x < dx.length; x++) {
+            for (int x = 0; x < 4; x++) {
                 int next_x = curr_p.getX() + dx[x];
                 int next_y = curr_p.getY() + dy[x];
                 if (cyclic) {
-                    next_x = (curr_p.getX() + dx[x]) % getWidth();
-                    next_y = (curr_p.getY() + dy[x]) % getHeight();
+                    next_x = (next_x + getWidth()) % getWidth();
+                    next_y = (next_y + getHeight()) % getHeight();
                 }
                 Pixel2D next_dis = new Index2D(next_x, next_y);
                 if (isInside(next_dis) && getPixel(next_dis) != obsColor && ans.getPixel(next_dis) == -1 ) {
